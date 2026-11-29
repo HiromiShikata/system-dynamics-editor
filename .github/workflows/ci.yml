@@ -5,8 +5,13 @@ on:
     branches:
       - main
 
+permissions: {}
+
 jobs:
   check:
+    timeout-minutes: 7
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
@@ -28,6 +33,9 @@ jobs:
       - run: npm run build-storybook
 
   format:
+    timeout-minutes: 7
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
@@ -45,6 +53,9 @@ jobs:
       - run: npm run format:check
 
   test:
+    timeout-minutes: 7
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
