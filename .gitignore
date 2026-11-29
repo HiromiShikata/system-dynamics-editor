@@ -24,3 +24,10 @@ dist-ssr
 *.sw?
 
 storybook-static
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
