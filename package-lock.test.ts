@@ -41,11 +41,11 @@ describe('package-lock.json brace-expansion resolved version', () => {
 });
 
 describe('package-lock.json lucide-react resolved version', () => {
-  it('is at or above 1.55.0, the version targeted by the weekly dependency refresh', () => {
+  it('is at or above 1.77.0, the version targeted by the weekly dependency refresh', () => {
     const packageLock = JSON.parse(readFileSync(packageLockJsonPath, 'utf-8')) as PackageLockFile;
     const resolvedVersion = packageLock.packages['node_modules/lucide-react'].version;
 
-    expect(isSemverGreaterOrEqual(parseSemverTuple(resolvedVersion), [1, 55, 0])).toBe(true);
+    expect(isSemverGreaterOrEqual(parseSemverTuple(resolvedVersion), [1, 77, 0])).toBe(true);
   });
 });
 
@@ -59,11 +59,38 @@ describe('package-lock.json vite resolved version', () => {
 });
 
 describe('package-lock.json storybook resolved version', () => {
-  it('is at or above 10.6.2, the version patching GHSA-f2ph-cmg5-wxc8 and GHSA-px85-f4q5-jh77', () => {
+  it('is at or above 10.6.8, the version patching GHSA-f2ph-cmg5-wxc8 and GHSA-px85-f4q5-jh77 and targeted by the weekly dependency refresh', () => {
     const packageLock = JSON.parse(readFileSync(packageLockJsonPath, 'utf-8')) as PackageLockFile;
     const resolvedVersion = packageLock.packages['node_modules/storybook'].version;
 
-    expect(isSemverGreaterOrEqual(parseSemverTuple(resolvedVersion), [10, 6, 2])).toBe(true);
+    expect(isSemverGreaterOrEqual(parseSemverTuple(resolvedVersion), [10, 6, 8])).toBe(true);
+  });
+});
+
+describe('package-lock.json tailwind-merge resolved version', () => {
+  it('is at or above 3.7.1, the version targeted by the weekly dependency refresh', () => {
+    const packageLock = JSON.parse(readFileSync(packageLockJsonPath, 'utf-8')) as PackageLockFile;
+    const resolvedVersion = packageLock.packages['node_modules/tailwind-merge'].version;
+
+    expect(isSemverGreaterOrEqual(parseSemverTuple(resolvedVersion), [3, 7, 1])).toBe(true);
+  });
+});
+
+describe('package-lock.json autoprefixer resolved version', () => {
+  it('is at or above 10.7.0, the version targeted by the weekly dependency refresh', () => {
+    const packageLock = JSON.parse(readFileSync(packageLockJsonPath, 'utf-8')) as PackageLockFile;
+    const resolvedVersion = packageLock.packages['node_modules/autoprefixer'].version;
+
+    expect(isSemverGreaterOrEqual(parseSemverTuple(resolvedVersion), [10, 7, 0])).toBe(true);
+  });
+});
+
+describe('package-lock.json vitest resolved version', () => {
+  it('is at or above 5.1.1, the version targeted by the weekly dependency refresh', () => {
+    const packageLock = JSON.parse(readFileSync(packageLockJsonPath, 'utf-8')) as PackageLockFile;
+    const resolvedVersion = packageLock.packages['node_modules/vitest'].version;
+
+    expect(isSemverGreaterOrEqual(parseSemverTuple(resolvedVersion), [5, 1, 1])).toBe(true);
   });
 });
 
