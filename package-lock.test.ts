@@ -112,13 +112,25 @@ describe('package-lock.json glob copies outside the bundled npm package', () => 
 });
 
 describe('package-lock.json minimatch copies outside the bundled npm package', () => {
-  it('resolve every copy at or above 11.0.1, the version patching GHSA-g3hv-75wg-m249', () => {
+  it('resolve every copy at or above 11.0.8, the version patching GHSA-c859-jr93-m5j4 and GHSA-cf2h-pxjq-68xw', () => {
     const packageLock = JSON.parse(readFileSync(packageLockJsonPath, 'utf-8')) as PackageLockFile;
     const resolvedVersions = resolvedCopiesOutsideNpm(packageLock, 'minimatch');
 
     expect(resolvedVersions.length).toBeGreaterThan(0);
     for (const resolvedVersion of resolvedVersions) {
-      expect(isSemverGreaterOrEqual(parseSemverTuple(resolvedVersion), [11, 0, 1])).toBe(true);
+      expect(isSemverGreaterOrEqual(parseSemverTuple(resolvedVersion), [11, 0, 8])).toBe(true);
+    }
+  });
+});
+
+describe('package-lock.json ws copies outside the bundled npm package', () => {
+  it('resolve every copy at or above 8.23.0, the version patching GHSA-37g9-w4hg-h9qr', () => {
+    const packageLock = JSON.parse(readFileSync(packageLockJsonPath, 'utf-8')) as PackageLockFile;
+    const resolvedVersions = resolvedCopiesOutsideNpm(packageLock, 'ws');
+
+    expect(resolvedVersions.length).toBeGreaterThan(0);
+    for (const resolvedVersion of resolvedVersions) {
+      expect(isSemverGreaterOrEqual(parseSemverTuple(resolvedVersion), [8, 23, 0])).toBe(true);
     }
   });
 });
