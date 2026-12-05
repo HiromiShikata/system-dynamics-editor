@@ -2,10 +2,12 @@ import { FlowArrowGeometry } from '../domain/FlowArrowGeometry';
 import type { NodePosition } from '../domain/SystemDynamicsLayoutCalculator';
 import { SystemDynamicsLayoutCalculator } from '../domain/SystemDynamicsLayoutCalculator';
 import type { SystemDynamicsModel } from '../domain/SystemDynamicsModel';
-
-const STOCK_WIDTH = 80;
-const STOCK_HEIGHT = 40;
-const CLOUD_RADIUS = 28;
+import {
+  CLOUD_RADIUS,
+  FlowArrowTargetShapes,
+  STOCK_HEIGHT,
+  STOCK_WIDTH,
+} from './FlowArrowTargetShapes';
 
 type Props = {
   model: SystemDynamicsModel;
@@ -98,14 +100,7 @@ const FlowEdge = ({ fromX, fromY, toX, toY, toShape, label }: EdgeProps) => {
   const tip = FlowArrowGeometry.calculateTipPoint({
     from: { x: fromX, y: fromY },
     to: { x: toX, y: toY },
-    toShape:
-      toShape === 'stock'
-        ? {
-            kind: 'rectangle',
-            halfWidth: STOCK_WIDTH / 2,
-            halfHeight: STOCK_HEIGHT / 2,
-          }
-        : { kind: 'circle', radius: CLOUD_RADIUS },
+    toShape: FlowArrowTargetShapes.forNodeType(toShape),
   });
   const dx = tip.x - fromX;
   const dy = tip.y - fromY;
