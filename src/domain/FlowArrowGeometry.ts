@@ -26,9 +26,7 @@ export const FlowArrowGeometry = {
       toShape === 'stock'
         ? Math.min(
             Math.abs(unitX) > 0 ? STOCK_WIDTH / 2 / Math.abs(unitX) : Infinity,
-            Math.abs(unitY) > 0
-              ? STOCK_HEIGHT / 2 / Math.abs(unitY)
-              : Infinity,
+            Math.abs(unitY) > 0 ? STOCK_HEIGHT / 2 / Math.abs(unitY) : Infinity,
           )
         : CLOUD_RADIUS;
 

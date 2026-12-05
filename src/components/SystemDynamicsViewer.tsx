@@ -1,12 +1,12 @@
-import type { NodePosition } from '../domain/SystemDynamicsLayoutCalculator';
-import { SystemDynamicsLayoutCalculator } from '../domain/SystemDynamicsLayoutCalculator';
-import type { SystemDynamicsModel } from '../domain/SystemDynamicsModel';
 import {
   CLOUD_RADIUS,
   FlowArrowGeometry,
   STOCK_HEIGHT,
   STOCK_WIDTH,
 } from '../domain/FlowArrowGeometry';
+import type { NodePosition } from '../domain/SystemDynamicsLayoutCalculator';
+import { SystemDynamicsLayoutCalculator } from '../domain/SystemDynamicsLayoutCalculator';
+import type { SystemDynamicsModel } from '../domain/SystemDynamicsModel';
 
 type Props = {
   model: SystemDynamicsModel;

@@ -59,7 +59,7 @@ describe('FlowArrowGeometry', () => {
         shape: 'sink' as const,
         from: { x: 0, y: 0 },
         to: { x: 100, y: 75 },
-        expected: { x: 100 - 28 * 4 / 5, y: 75 - 28 * 3 / 5 },
+        expected: { x: 100 - (28 * 4) / 5, y: 75 - (28 * 3) / 5 },
       },
     ])('$shape uses the cloud boundary', ({ shape, from, to, expected }) => {
       expect(
