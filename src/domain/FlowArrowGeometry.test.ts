@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { FlowArrowGeometry } from './FlowArrowGeometry';
+import {
+  FlowArrowGeometry,
+  type FlowArrowTargetShape,
+} from './FlowArrowGeometry';
+
+const stockShape: FlowArrowTargetShape = {
+  kind: 'rectangle',
+  halfWidth: 40,
+  halfHeight: 20,
+};
+const cloudShape: FlowArrowTargetShape = { kind: 'circle', radius: 28 };
 
 describe('FlowArrowGeometry', () => {
   describe('calculateTipPoint for stock targets', () => {
@@ -42,7 +52,7 @@ describe('FlowArrowGeometry', () => {
       },
     ])('$name', ({ from, to, expected }) => {
       expect(
-        FlowArrowGeometry.calculateTipPoint({ from, to, toShape: 'stock' }),
+        FlowArrowGeometry.calculateTipPoint({ from, to, toShape: stockShape }),
       ).toEqual(expected);
     });
   });
@@ -61,9 +71,13 @@ describe('FlowArrowGeometry', () => {
         to: { x: 100, y: 75 },
         expected: { x: 100 - (28 * 4) / 5, y: 75 - (28 * 3) / 5 },
       },
-    ])('$shape uses the cloud boundary', ({ shape, from, to, expected }) => {
+    ])('$shape uses the cloud boundary', ({ from, to, expected }) => {
       expect(
-        FlowArrowGeometry.calculateTipPoint({ from, to, toShape: shape }),
+        FlowArrowGeometry.calculateTipPoint({
+          from,
+          to,
+          toShape: cloudShape,
+        }),
       ).toEqual(expected);
     });
   });
@@ -74,7 +88,7 @@ describe('FlowArrowGeometry', () => {
       FlowArrowGeometry.calculateTipPoint({
         from: to,
         to,
-        toShape: 'stock',
+        toShape: stockShape,
       }),
     ).toEqual(to);
   });
@@ -104,7 +118,7 @@ describe('FlowArrowGeometry', () => {
     const tip = FlowArrowGeometry.calculateTipPoint({
       from,
       to,
-      toShape: shape,
+      toShape: shape === 'stock' ? stockShape : cloudShape,
     });
     const dx = tip.x - to.x;
     const dy = tip.y - to.y;

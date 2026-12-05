@@ -1,9 +1,7 @@
 export type FlowArrowPoint = { x: number; y: number };
-export type FlowArrowTargetShape = 'stock' | 'source' | 'sink';
-
-export const STOCK_WIDTH = 80;
-export const STOCK_HEIGHT = 40;
-export const CLOUD_RADIUS = 28;
+export type FlowArrowTargetShape =
+  | { kind: 'rectangle'; halfWidth: number; halfHeight: number }
+  | { kind: 'circle'; radius: number };
 
 export const FlowArrowGeometry = {
   calculateTipPoint({
@@ -23,12 +21,16 @@ export const FlowArrowGeometry = {
     const unitX = dx / length;
     const unitY = dy / length;
     const boundaryDistance =
-      toShape === 'stock'
+      toShape.kind === 'rectangle'
         ? Math.min(
-            Math.abs(unitX) > 0 ? STOCK_WIDTH / 2 / Math.abs(unitX) : Infinity,
-            Math.abs(unitY) > 0 ? STOCK_HEIGHT / 2 / Math.abs(unitY) : Infinity,
+            Math.abs(unitX) > 0
+              ? toShape.halfWidth / Math.abs(unitX)
+              : Infinity,
+            Math.abs(unitY) > 0
+              ? toShape.halfHeight / Math.abs(unitY)
+              : Infinity,
           )
-        : CLOUD_RADIUS;
+        : toShape.radius;
 
     return {
       x: to.x - unitX * boundaryDistance,
