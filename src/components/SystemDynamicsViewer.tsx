@@ -90,17 +90,17 @@ type EdgeProps = {
   fromY: number;
   toX: number;
   toY: number;
-  toShape: NodePosition['type'];
+  toNodeType: NodePosition['type'];
   label: string;
 };
 
-const FlowEdge = ({ fromX, fromY, toX, toY, toShape, label }: EdgeProps) => {
+const FlowEdge = ({ fromX, fromY, toX, toY, toNodeType, label }: EdgeProps) => {
   const midX = (fromX + toX) / 2;
   const midY = (fromY + toY) / 2;
   const tip = FlowArrowGeometry.calculateTipPoint({
     from: { x: fromX, y: fromY },
     to: { x: toX, y: toY },
-    toShape: FlowArrowTargetShapes.forNodeType(toShape),
+    toShape: FlowArrowTargetShapes.forNodeType(toNodeType),
   });
   const dx = tip.x - fromX;
   const dy = tip.y - fromY;
@@ -183,7 +183,7 @@ export const SystemDynamicsViewer = ({ model }: Props) => {
               fromY={fromNode.y}
               toX={toNode.x}
               toY={toNode.y}
-              toShape={toNode.type}
+              toNodeType={toNode.type}
               label={edge.label}
             />
           );

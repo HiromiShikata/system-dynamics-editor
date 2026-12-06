@@ -45,7 +45,7 @@ describe('FlowArrowGeometry', () => {
         expected: { x: 80, y: 80 },
       },
       {
-        name: 'diagonal approach hitting the side edge',
+        name: 'diagonal approach hitting the corner',
         from: { x: 0, y: 50 },
         to: { x: 100, y: 100 },
         expected: { x: 60, y: 80 },
