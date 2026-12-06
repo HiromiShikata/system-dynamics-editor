@@ -1,14 +1,17 @@
+import { FlowArrowGeometry } from '../domain/FlowArrowGeometry';
 import type { NodePosition } from '../domain/SystemDynamicsLayoutCalculator';
 import { SystemDynamicsLayoutCalculator } from '../domain/SystemDynamicsLayoutCalculator';
 import type { SystemDynamicsModel } from '../domain/SystemDynamicsModel';
+import {
+  CLOUD_RADIUS,
+  FlowArrowTargetShapes,
+  STOCK_HEIGHT,
+  STOCK_WIDTH,
+} from './FlowArrowTargetShapes';
 
 type Props = {
   model: SystemDynamicsModel;
 };
-
-const STOCK_WIDTH = 80;
-const STOCK_HEIGHT = 40;
-const CLOUD_RADIUS = 28;
 
 const StockShape = ({ node }: { node: NodePosition }) => (
   <>
@@ -87,21 +90,27 @@ type EdgeProps = {
   fromY: number;
   toX: number;
   toY: number;
+  toNodeType: NodePosition['type'];
   label: string;
 };
 
-const FlowEdge = ({ fromX, fromY, toX, toY, label }: EdgeProps) => {
+const FlowEdge = ({ fromX, fromY, toX, toY, toNodeType, label }: EdgeProps) => {
   const midX = (fromX + toX) / 2;
   const midY = (fromY + toY) / 2;
-  const dx = toX - fromX;
-  const dy = toY - fromY;
+  const tip = FlowArrowGeometry.calculateTipPoint({
+    from: { x: fromX, y: fromY },
+    to: { x: toX, y: toY },
+    toShape: FlowArrowTargetShapes.forNodeType(toNodeType),
+  });
+  const dx = tip.x - fromX;
+  const dy = tip.y - fromY;
   const length = Math.sqrt(dx * dx + dy * dy);
   const unitX = length > 0 ? dx / length : 1;
   const unitY = length > 0 ? dy / length : 0;
 
   const arrowSize = 8;
-  const arrowX = toX - unitX * arrowSize;
-  const arrowY = toY - unitY * arrowSize;
+  const arrowX = tip.x - unitX * arrowSize;
+  const arrowY = tip.y - unitY * arrowSize;
   const perpX = -unitY * arrowSize * 0.5;
   const perpY = unitX * arrowSize * 0.5;
 
@@ -110,13 +119,13 @@ const FlowEdge = ({ fromX, fromY, toX, toY, label }: EdgeProps) => {
       <line
         x1={fromX}
         y1={fromY}
-        x2={toX}
-        y2={toY}
+        x2={tip.x}
+        y2={tip.y}
         stroke="#6b7280"
         strokeWidth={2}
       />
       <polygon
-        points={`${toX},${toY} ${arrowX + perpX},${arrowY + perpY} ${arrowX - perpX},${arrowY - perpY}`}
+        points={`${tip.x},${tip.y} ${arrowX + perpX},${arrowY + perpY} ${arrowX - perpX},${arrowY - perpY}`}
         fill="#6b7280"
       />
       <ValveSymbol x={midX} y={midY} />
@@ -174,6 +183,7 @@ export const SystemDynamicsViewer = ({ model }: Props) => {
               fromY={fromNode.y}
               toX={toNode.x}
               toY={toNode.y}
+              toNodeType={toNode.type}
               label={edge.label}
             />
           );
