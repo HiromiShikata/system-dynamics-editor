@@ -152,27 +152,78 @@ describe('SystemDynamicsViewer flow arrow tips', () => {
     ).toBe(true);
   });
 
-  it('ends the arrow into a cloud on the drawn cloud outline', () => {
-    const sink = findNode('sink-0');
-    const { lineEnd, firstPolygonVertex } = arrows[1];
-    const cloudPathData = Array.from(
-      markup.matchAll(/<path d="([^"]+)"/g),
-      (match) => match[1],
-    ).filter((pathData) => {
-      const { start } = parsePathData(pathData);
-      return Math.hypot(start.x - sink.x, start.y - sink.y) < 100;
-    });
-    expect(cloudPathData).toHaveLength(1);
-    const outline = samplePath(cloudPathData[0]);
-    const box = boundingBoxOf(outline);
-    const distanceToOutline = Math.min(
-      ...outline.map((point) =>
-        Math.hypot(point.x - lineEnd.x, point.y - lineEnd.y),
-      ),
-    );
+  const horizontalModel: SystemDynamicsModel = {
+    stocks: [{ id: 'stock-0', name: 'inventory' }],
+    flows: [
+      { id: 'flow-0', name: 'in', fromId: 'source-0', toId: 'stock-0' },
+      { id: 'flow-1', name: 'out', fromId: 'stock-0', toId: 'sink-0' },
+    ],
+    sourceSinks: [
+      { id: 'source-0', name: 'source' },
+      { id: 'sink-0', name: 'sink' },
+    ],
+  };
 
-    expect(firstPolygonVertex).toEqual(lineEnd);
-    expect(Math.abs(lineEnd.x - box.minX)).toBeLessThan(0.05);
-    expect(distanceToOutline).toBeLessThan(0.05);
-  });
+  it.each([
+    { name: 'diagonal approach', cloudModel: model },
+    { name: 'horizontal approach', cloudModel: horizontalModel },
+  ])(
+    'ends the arrow into a cloud on the drawn outline along the arrow axis ($name)',
+    ({ cloudModel }) => {
+      const cloudLayout = SystemDynamicsLayoutCalculator.calculate(cloudModel);
+      const nodeOf = (id: string) => {
+        const node = cloudLayout.nodes.find((n) => n.id === id);
+        if (!node) throw new Error(`node ${id} missing from layout`);
+        return node;
+      };
+      const cloudMarkup = renderToStaticMarkup(
+        <SystemDynamicsViewer model={cloudModel} />,
+      );
+      const { lineEnd, firstPolygonVertex } = parseFlowArrows(cloudMarkup)[1];
+      const from = nodeOf('stock-0');
+      const sink = nodeOf('sink-0');
+      const cloudPathData = Array.from(
+        cloudMarkup.matchAll(/<path d="([^"]+)"/g),
+        (match) => match[1],
+      ).filter((pathData) => {
+        const { start } = parsePathData(pathData);
+        return Math.hypot(start.x - sink.x, start.y - sink.y) < 100;
+      });
+      expect(cloudPathData).toHaveLength(1);
+      const outline = samplePath(cloudPathData[0]);
+      const box = boundingBoxOf(outline);
+      const distanceToOutline = Math.min(
+        ...outline.map((point) =>
+          Math.hypot(point.x - lineEnd.x, point.y - lineEnd.y),
+        ),
+      );
+      const axisLength = Math.hypot(sink.x - from.x, sink.y - from.y);
+      const unit = {
+        x: (sink.x - from.x) / axisLength,
+        y: (sink.y - from.y) / axisLength,
+      };
+      const offAxis =
+        (lineEnd.x - from.x) * unit.y - (lineEnd.y - from.y) * unit.x;
+      const beyond = {
+        x: lineEnd.x + 0.5 * unit.x,
+        y: lineEnd.y + 0.5 * unit.y,
+      };
+      const isInside = outline.reduce((inside, a, index) => {
+        const b = outline[(index + 1) % outline.length];
+        const crosses =
+          a.y > beyond.y !== b.y > beyond.y &&
+          beyond.x < ((b.x - a.x) * (beyond.y - a.y)) / (b.y - a.y) + a.x;
+        return crosses ? !inside : inside;
+      }, false);
+
+      expect(firstPolygonVertex).toEqual(lineEnd);
+      expect(lineEnd.x).toBeGreaterThanOrEqual(box.minX - 0.05);
+      expect(lineEnd.x).toBeLessThanOrEqual(box.maxX + 0.05);
+      expect(lineEnd.y).toBeGreaterThanOrEqual(box.minY - 0.05);
+      expect(lineEnd.y).toBeLessThanOrEqual(box.maxY + 0.05);
+      expect(distanceToOutline).toBeLessThan(0.05);
+      expect(Math.abs(offAxis)).toBeLessThan(1e-6);
+      expect(isInside).toBe(true);
+    },
+  );
 });
