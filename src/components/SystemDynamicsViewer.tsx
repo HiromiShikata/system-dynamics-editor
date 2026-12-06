@@ -1,9 +1,9 @@
+import { CLOUD_SCALE, CloudOutline } from '../domain/CloudOutline';
 import { FlowArrowGeometry } from '../domain/FlowArrowGeometry';
 import type { NodePosition } from '../domain/SystemDynamicsLayoutCalculator';
 import { SystemDynamicsLayoutCalculator } from '../domain/SystemDynamicsLayoutCalculator';
 import type { SystemDynamicsModel } from '../domain/SystemDynamicsModel';
 import {
-  CLOUD_RADIUS,
   FlowArrowTargetShapes,
   STOCK_HEIGHT,
   STOCK_WIDTH,
@@ -42,17 +42,7 @@ const StockShape = ({ node }: { node: NodePosition }) => (
 const CloudShape = ({ node }: { node: NodePosition }) => {
   const x = node.x;
   const y = node.y;
-  const r = CLOUD_RADIUS;
-
-  const cloudPath = [
-    `M ${x - r * 0.3} ${y + r * 0.5}`,
-    `a ${r * 0.4} ${r * 0.4} 0 0 1 ${-r * 0.4} ${-r * 0.5}`,
-    `a ${r * 0.35} ${r * 0.35} 0 0 1 ${r * 0.2} ${-r * 0.45}`,
-    `a ${r * 0.5} ${r * 0.5} 0 0 1 ${r * 0.9} ${r * 0.1}`,
-    `a ${r * 0.35} ${r * 0.35} 0 0 1 ${r * 0.1} ${r * 0.5}`,
-    `a ${r * 0.3} ${r * 0.3} 0 0 1 ${-r * 0.3} ${r * 0.3}`,
-    'Z',
-  ].join(' ');
+  const cloudPath = CloudOutline.svgPathData({ x, y });
 
   return (
     <>
@@ -65,7 +55,7 @@ const CloudShape = ({ node }: { node: NodePosition }) => {
       />
       <text
         x={x}
-        y={y + r * 0.6 + 14}
+        y={y + CLOUD_SCALE * 0.6 + 14}
         textAnchor="middle"
         fontSize={11}
         fill="#0369a1"
