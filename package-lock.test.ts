@@ -112,13 +112,13 @@ describe('package-lock.json glob copies outside the bundled npm package', () => 
 });
 
 describe('package-lock.json minimatch copies outside the bundled npm package', () => {
-  it('resolve every copy at or above 11.0.8, the version patching GHSA-c859-jr93-m5j4 and GHSA-cf2h-pxjq-68xw', () => {
+  it('resolve every copy at or above 11.0.10, the version patching GHSA-c859-jr93-m5j4, GHSA-cf2h-pxjq-68xw and GHSA-3924-r96c-gp9w', () => {
     const packageLock = JSON.parse(readFileSync(packageLockJsonPath, 'utf-8')) as PackageLockFile;
     const resolvedVersions = resolvedCopiesOutsideNpm(packageLock, 'minimatch');
 
     expect(resolvedVersions.length).toBeGreaterThan(0);
     for (const resolvedVersion of resolvedVersions) {
-      expect(isSemverGreaterOrEqual(parseSemverTuple(resolvedVersion), [11, 0, 8])).toBe(true);
+      expect(isSemverGreaterOrEqual(parseSemverTuple(resolvedVersion), [11, 0, 10])).toBe(true);
     }
   });
 });
