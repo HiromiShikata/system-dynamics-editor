@@ -123,6 +123,42 @@ describe('package-lock.json minimatch copies outside the bundled npm package', (
   });
 });
 
+describe('package-lock.json glob 15 copies outside the bundled npm package', () => {
+  it('resolve every copy at or above 15.0.14, the version patching GHSA-w4g8-mp59-hhc3', () => {
+    const packageLock = JSON.parse(readFileSync(packageLockJsonPath, 'utf-8')) as PackageLockFile;
+    const resolvedVersions = resolvedCopiesOutsideNpm(packageLock, 'glob');
+
+    expect(resolvedVersions.length).toBeGreaterThan(0);
+    for (const resolvedVersion of resolvedVersions) {
+      expect(isSemverGreaterOrEqual(parseSemverTuple(resolvedVersion), [15, 0, 14])).toBe(true);
+    }
+  });
+});
+
+describe('package-lock.json minimatch 11 copies outside the bundled npm package', () => {
+  it('resolve every copy at or above 11.0.25, the version patching GHSA-69rp-mmxg-f33g and GHSA-p9q2-3w37-w9wr', () => {
+    const packageLock = JSON.parse(readFileSync(packageLockJsonPath, 'utf-8')) as PackageLockFile;
+    const resolvedVersions = resolvedCopiesOutsideNpm(packageLock, 'minimatch');
+
+    expect(resolvedVersions.length).toBeGreaterThan(0);
+    for (const resolvedVersion of resolvedVersions) {
+      expect(isSemverGreaterOrEqual(parseSemverTuple(resolvedVersion), [11, 0, 25])).toBe(true);
+    }
+  });
+});
+
+describe('package-lock.json @isaacs/nonrecursive-glob-match copies outside the bundled npm package', () => {
+  it('resolve every copy at or above 1.1.11, the version patching GHSA-69rp-mmxg-f33g', () => {
+    const packageLock = JSON.parse(readFileSync(packageLockJsonPath, 'utf-8')) as PackageLockFile;
+    const resolvedVersions = resolvedCopiesOutsideNpm(packageLock, '@isaacs/nonrecursive-glob-match');
+
+    expect(resolvedVersions.length).toBeGreaterThan(0);
+    for (const resolvedVersion of resolvedVersions) {
+      expect(isSemverGreaterOrEqual(parseSemverTuple(resolvedVersion), [1, 1, 11])).toBe(true);
+    }
+  });
+});
+
 describe('package-lock.json ws copies outside the bundled npm package', () => {
   it('resolve every copy at or above 8.23.0, the version patching GHSA-37g9-w4hg-h9qr', () => {
     const packageLock = JSON.parse(readFileSync(packageLockJsonPath, 'utf-8')) as PackageLockFile;
